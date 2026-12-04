@@ -22,7 +22,7 @@ Lead Data Scientist · New York, NY
 
 [GitHub](https://github.com/sandriyishen) · [LinkedIn](https://www.linkedin.com/in/andriyishen/) · [Email](mailto:s.andriyishen@gmail.com) · [Blog](https://sandriyishen.wixsite.com/blindspot)
 
-Hands-on data scientist and statistical software engineer with 9+ years of experience building experimentation systems, causal-inference methods, production data infrastructure, and machine-learning solutions. I specialize in end-to-end technical ownership of enterprise experimentation platforms, turning difficult measurement problems into reusable Python software and scalable analytical workflows, from statistical methodology through APIs, data integration, testing, and production readiness.
+Hands-on data scientist and statistical software engineer with 9+ years of experience building experimentation systems, causal-inference methods, production data infrastructure, and machine-learning solutions. I specialize in turning difficult measurement problems into reusable Python software and scalable analytical workflows, from statistical methodology through APIs, data integration, testing, and production readiness.
 
 I enjoy tackling technically demanding problems, building the solution myself, and making it reliable enough for others to use. Open to senior technical individual-contributor opportunities in experimentation, applied statistics, and data infrastructure.
 
@@ -36,18 +36,15 @@ I enjoy tackling technically demanding problems, building the solution myself, a
 ### Lead Data Scientist — Aetna, a CVS Health Company
 April 2023 – Present · Remote, New York City Metropolitan Area
 
-- Led the end-to-end technical implementation, March 2025 production launch, and enterprise adoption of a SaaS experimentation platform across **approximately 22–24 teams in 4 business verticals**; onboarded and trained **200+ users** through technical documentation, best-practice guides, and workshops
-- Increased eligible legacy campaign onboarding from **45% to 89.2%** by November 2026, exceeding the stretch target by 9.2 percentage points; supported nearly **500 experiments**, **500+ metrics**, and **100+ experiment properties**
-- Enabled a stakeholder team to identify **$6–7 million in previously undetected medical cost savings** through standardized experimentation and cross-campaign metric analysis
-- Architected and led hands-on development of a Python/FastAPI application extending the experimentation platform for scalable cross-experiment measurement and portfolio analysis; integrated BigQuery, platform APIs, and campaign metadata with reusable experiment-, property-, and member-level transformations, incremental lift recalculation, and mixed-effects modeling to address topic-related bias; advanced the application from a 2025 proof of concept to production-ready engineering status, with deployment pending
-- Owned and developed an organization-wide Python campaign-evaluation package supporting flexible, scalable statistical analysis across heterogeneous inputs and experimental designs, including randomized controlled trials (RCTs), ratio mismatch testing (RMM), propensity score matching (PSM), inverse probability weighting (IPW), difference-in-differences (DiD), bias and outlier adjustments, and automated statistical-method selection
-- Refactored and hardened backend services and supporting web UI through modular API design, authentication, security controls, static typing, error handling, automated validation, tests, documentation, and example notebooks; migrated CI/CD from Jenkins to GitHub Actions and built containerized workflows using GKE, uv, pytest, Snyk, and SonarQube
-- Authored **475 commits and 108 merged pull requests across five repositories** in 2026 and reviewed 20 merged pull requests from other contributors; integrated engineering metrics across the product's repositories, achieving portfolio-leading results in **four of seven tracked engineering metrics**, including automated test coverage, code quality, AI-enabled development, and AI-enabled code review
-- Shaped the experimentation vendor's roadmap by translating business and statistical requirements into dozens of delivered enhancements and prioritizing approximately 50 additional requests, spanning CUPED, sequential testing, cross-experiment reporting, bias controls, outlier handling, incremental-effect calculations, and UI improvements
-- Led the development of consensus-backed experiment design and campaign simplification guidelines through a technical Center of Excellence; architected automated metric certification workflows using GitHub Actions, API validation, naming controls, and approved metric definitions
-- Developed cross-system campaign and content-metadata reconciliation, enterprise analytical views, and interactive data-quality reports; delivered record-level investigation and remediation reporting across **eight marketing pods**, enabling identification of missing campaigns and inconsistent identifiers
-- Designed reusable AI-assisted engineering workflows using persistent architectural and decision context; contributed to organization-wide CI/CD and AI development tooling, including shared Python build workflows, artifact-repository integration, and developer guidance; automated support intake, identifying approximately 12 previously undertracked requests in one month
-- Built an enterprise measurement architecture roadmap and dynamic capacity model that recalculates delivery timelines based on engineering effort, staffing, support workload, and competing priorities to evaluate technical investment and delivery trade-offs
+- Led enterprise experimentation standardization across approximately **24 teams in 4 business verticals** and nearly **200 data scientists**, migrating approximately **86% of legacy campaigns** to a SaaS measurement platform supporting nearly **500 experiments**, **500+ metrics**, and **100+ experiment properties**
+- Architected, built, and owned a Python/FastAPI application extending an enterprise SaaS experimentation platform to **automate scalable cross-experiment measurement and portfolio reporting**; integrated BigQuery, platform APIs, and campaign metadata, with reusable member-level lift calculations and mixed-effects modeling to address topic-related bias
+- Owned and developed an organization-wide Python campaign-evaluation package to provide **flexible, scalable statistical analysis** across campaigns with heterogeneous inputs, methodologies, and experimental designs; supported randomized controlled trials (RCTs), ratio mismatch testing (RMM), synthetic-control methodologies such as propensity score matching (PSM) and inverse probability weighting (IPW), difference-in-differences (DiD), and bias and outlier adjustments
+- Owned and engineered Python/FastAPI backend services and supporting web UI, implementing authentication, security controls, static typing, error handling, and automated testing; built containerized CI/CD workflows with GitHub Actions, GKE, uv, and pytest, and integrated SonarQube code-quality checks
+- Partnered with experimentation-platform data science and engineering teams on 60+ enhancements spanning CUPED, sequential testing, cross-experiment reporting, bias controls, outlier handling, incremental-effect calculations, and UI improvements
+- Developed reusable measurement infrastructure and automated reporting workflows targeting a reduction in per-campaign effort from an estimated 50 to 5 hours; projected time savings remain subject to adoption and validation
+- Established organization-wide experimentation methodology and metric-governance standards through a technical Center of Excellence; created, owned, and engineered automated metric certification using GitHub Actions, API validation, and controls for approved definitions
+- Maintained reusable Python evaluation packages and enterprise analytical views, including data-quality checks and automated statistical-method selection; contributed to shared developer workflows and PromptPad guidance, modernizing Python dependency management from Pipfile to uv and integrating internal artifact repositories
+- Developed an enterprise measurement architecture roadmap and quantitative capacity model covering statistical development, backend and UI engineering, infrastructure dependencies, maintenance, and support to evaluate technical investment and delivery trade-offs
 
 ### Senior Data Scientist — Aetna, a CVS Health Company
 September 2021 – April 2023 · New York City Metropolitan Area
@@ -96,8 +93,7 @@ August 2013 – September 2016 · New York, NY
 
 - **Experimentation & Statistics:** Experimental design, Causal inference, Mixed-effects models, Synthetic controls, Bias adjustment, Outlier handling, Cross-experiment analysis, Evaluation methodology, Hypothesis testing, Bayesian statistics, Regression analysis
 - **Machine Learning:** XGBoost, Time-series forecasting, ARIMA & harmonic models, Neural-network forecasting, Clustering & segmentation, Look-alike modeling, Market basket analysis, Marketing mix modeling, Predictive maintenance
-- **Software & Data Engineering:** Python packages, Backend APIs, API integration, FastAPI, CI/CD, GitHub Actions, GKE, Docker/containerized deployment, pytest, uv, SonarQube, Snyk, Automated testing, Static type checking, Authentication, Application security, BigQuery, Spark, Hadoop, Hive, SQL, Data pipelines, Data reconciliation, Multiprocessing
-- **AI-Assisted Engineering:** Claude Code, Context management, Reusable development workflows, AI-assisted code review
+- **Software & Data Engineering:** Python packages, Backend APIs, API integration, FastAPI, CI/CD, GitHub Actions, GKE, Docker/containerized deployment, pytest, uv, SonarQube, Automated testing, Static type checking, Authentication, Application security, BigQuery, Spark, Hadoop, Hive, SQL, Data pipelines, Multiprocessing
 - **Cloud Platforms:** GCP, AWS Lambda, AWS Step Functions, DynamoDB, Serverless architecture
 - **Languages & Tools:** Python, R, Pandas, Stan, Git, Jupyter, RStudio, VS Code, Shell scripting, Excel, Web scraping
 - **Visualization & GIS:** Tableau, ggplot2, Plotly, Leaflet, QGIS, GeoDa, SaTScan
@@ -123,8 +119,26 @@ August 2013 – September 2016 · New York, NY
 - Citation in Chinese Language
 - Japan Society, Harvard Summit for Young Leaders in China, Harvard Program for International Education
 
+### High School Diploma — Sheepshead Bay High School
+2006
+
+- Valedictorian
+- Head editor of the Bay Times school newspaper; Math Team captain
+
 ## Awards
 
 - **Hack Asia 2020** — winner; 36-hour analysis for Hong Kong Airport that became a long-term pilot engagement
 - **Wuzhen Roadshow 2020** — one of 3 winning teams of 60, pitched in Mandarin to Chinese government and industry judges
 - **Superior Service Award 2015** — New York State Office of the Attorney General
+- **Valedictorian** — Sheepshead Bay High School, 2006
+
+## Certifications
+
+- Learning Hadoop — LinkedIn Learning, Oct 2021
+- Creating Interactive Tableau Dashboards — LinkedIn Learning, Feb 2021
+- The Essential Elements of Predictive Analytics and Data Mining — LinkedIn Learning, Nov 2017
+- Statistics Foundations: 1 — LinkedIn Learning, Oct 2017
+- Statistics Foundations: 2 — LinkedIn Learning, Oct 2017
+- Statistics Foundations: 3 — LinkedIn Learning, Oct 2017
+- SQL Essential Training — LinkedIn Learning, Sep 2017
+- Machine Learning: Decision Trees — LinkedIn Learning, Jul 2017
