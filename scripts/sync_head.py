@@ -8,14 +8,20 @@ resume:
 - name      -> the `# Name` heading
 - role      -> the title of the most recent entry under `## Experience`
                (falls back to the role part of the tagline)
-- location  -> the location part of the tagline (`Role · City, State`)
-               (falls back to the location in the latest entry's meta line)
+- location  -> the location in the latest entry's meta line
+               (`Dates · City, State`; a leading "Remote," is dropped)
+               (falls back to the location part of the tagline)
+
+The hero tagline (`Role · City, State`) is still written by hand; a warning
+is printed when its role or location disagrees with the latest job.
 
 Only the block between the RESUME-HEAD markers in index.html is rewritten.
 
 Usage:
     python scripts/sync_head.py          # rewrite index.html if out of date
-    python scripts/sync_head.py --check  # exit 1 if index.html is out of date
+    python scripts/sync_head.py --check  # exit 2 if index.html is out of date
+
+Any other non-zero exit status means the script itself failed.
 
 Standard library only; runs on Python 3.9+.
 """
@@ -44,6 +50,12 @@ BLOCK_RE = re.compile(
 # Same separators js/site.js uses to split "### Title — Organization".
 TITLE_ORG_SEP = re.compile(r"\s+—\s+|\s+\|\s+")
 LINK_RE = re.compile(r"\[([^\]]+)\]\([^)]+\)")
+# Only the main work-history section counts, not "Volunteer Experience" etc.
+EXPERIENCE_RE = re.compile(r"^(work |professional )?experience$", re.I)
+REMOTE_PREFIX_RE = re.compile(r"^remote\s*[,/–-]\s*", re.I)
+# A tagline is a short "Role · Place" line, not the first summary paragraph.
+MAX_TAGLINE_LEN = 80
+EXIT_OUT_OF_DATE = 2
 
 
 @dataclass
@@ -60,7 +72,21 @@ class Profile:
 
     @property
     def location(self) -> str:
-        return self.tagline_location or self.latest_location
+        return self.latest_location or self.tagline_location
+
+    def drift_warnings(self) -> list[str]:
+        """Where the hand-written tagline disagrees with the latest job."""
+        warnings = []
+        for what, tagline, latest in (
+            ("role", self.tagline_role, self.latest_title),
+            ("location", self.tagline_location, self.latest_location),
+        ):
+            if tagline and latest and tagline != latest:
+                warnings.append(
+                    f"Tagline {what} '{tagline}' differs from the latest Experience "
+                    f"{what} '{latest}'; the page title and description use the latter."
+                )
+        return warnings
 
 
 def plain(text: str) -> str:
@@ -78,10 +104,21 @@ def split_dot(text: str) -> list[str]:
     return [part.strip() for part in text.split("·") if part.strip()]
 
 
+def looks_like_tagline(line: str) -> bool:
+    return "·" in line or len(plain(line)) <= MAX_TAGLINE_LEN
+
+
+def clean_location(location: str) -> str:
+    """'Remote, New York City Metropolitan Area' -> 'New York City Metropolitan Area'."""
+    stripped = REMOTE_PREFIX_RE.sub("", location).strip()
+    return "" if stripped.lower() == "remote" else stripped
+
+
 def parse_resume(md: str) -> Profile:
     lines = [ln.strip() for ln in re.sub(r"<!--.*?-->", "", md, flags=re.S).splitlines()]
 
     name = tagline = latest_heading = latest_meta = ""
+    tagline_seen = False
     in_intro = True  # before the first '##', like the hero in js/site.js
     in_experience = False
     awaiting_meta = False
@@ -96,7 +133,7 @@ def parse_resume(md: str) -> Profile:
             continue
         if line.startswith("## "):
             in_intro = False
-            in_experience = "experience" in line[3:].lower()
+            in_experience = bool(EXPERIENCE_RE.match(plain(line[3:])))
             awaiting_meta = False
             continue
         if line.startswith("# "):
@@ -106,8 +143,10 @@ def parse_resume(md: str) -> Profile:
             awaiting_meta = False
             continue
         # Plain text line.
-        if in_intro and name and not tagline and not is_link_line(line):
-            tagline = line
+        if in_intro and name and not tagline_seen and not is_link_line(line):
+            tagline_seen = True  # only the first intro line can be the tagline
+            if looks_like_tagline(line):
+                tagline = line
         if awaiting_meta:
             latest_meta = line
             awaiting_meta = False
@@ -124,7 +163,7 @@ def parse_resume(md: str) -> Profile:
         tagline_role=tagline_parts[0] if tagline_parts else "",
         tagline_location=tagline_parts[-1] if len(tagline_parts) > 1 else "",
         latest_title=latest_title,
-        latest_location=meta_parts[-1] if len(meta_parts) > 1 else "",
+        latest_location=clean_location(meta_parts[-1]) if len(meta_parts) > 1 else "",
     )
 
 
@@ -169,11 +208,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     profile = parse_resume(RESUME.read_text(encoding="utf-8"))
-    if profile.tagline_role and profile.latest_title and profile.tagline_role != profile.latest_title:
-        print(
-            f"::warning file=resume.md::Tagline role '{profile.tagline_role}' differs from the "
-            f"latest Experience title '{profile.latest_title}'; the page title uses the latter."
-        )
+    for warning in profile.drift_warnings():
+        print(f"::warning file=resume.md::{warning}")
 
     current = INDEX.read_text(encoding="utf-8")
     updated = sync(current, profile)
@@ -182,7 +218,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.check:
         print("index.html head is out of date; run: python scripts/sync_head.py")
-        return 1
+        return EXIT_OUT_OF_DATE
     INDEX.write_text(updated, encoding="utf-8", newline="\n")
     print("index.html head updated.")
     return 0

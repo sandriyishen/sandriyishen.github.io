@@ -35,8 +35,16 @@ jobs:
         run: python3 -m unittest discover -s scripts -v
       - name: Report whether index.html is in sync
         if: github.event_name == 'pull_request'
-        # Informational only: the push job below fixes it on merge.
-        run: python3 scripts/sync_head.py --check || echo "::notice::index.html head will be regenerated when this merges into main."
+        # Out of date (exit 2) is informational: the sync job fixes it on merge.
+        # Any other failure (missing markers, unparseable resume) fails the check.
+        run: |
+          rc=0
+          python3 scripts/sync_head.py --check || rc=$?
+          if [ "$rc" -eq 2 ]; then
+            echo "::notice::index.html head will be regenerated when this merges into main."
+          elif [ "$rc" -ne 0 ]; then
+            exit "$rc"
+          fi
 
   sync:
     needs: test
@@ -47,19 +55,30 @@ jobs:
       pages: write      # request a Pages build (pushes made with GITHUB_TOKEN don't start one)
     steps:
       - uses: actions/checkout@v7
-      - name: Regenerate head
-        run: python3 scripts/sync_head.py
-      - name: Commit and rebuild Pages if changed
+      - name: Regenerate, commit, and rebuild Pages if changed
         env:
           GH_TOKEN: ${{ github.token }}
+        # If main moves while this runs, start over from the new tip so the head
+        # is regenerated from the latest resume.md rather than pushed stale.
         run: |
-          if git diff --quiet -- index.html; then
-            echo "No changes."
-            exit 0
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Sync page head from resume.md" -- index.html
-          git push
-          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent
-          echo "Requested a GitHub Pages build."
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            python3 scripts/sync_head.py
+            if git diff --quiet -- index.html; then
+              echo "No changes."
+              exit 0
+            fi
+            git commit -m "Sync page head from resume.md" -- index.html
+            if git push origin HEAD:main; then
+              gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent
+              echo "Requested a GitHub Pages build."
+              exit 0
+            fi
+            echo "Push rejected (attempt $attempt); retrying from the new tip of main."
+            sleep $((attempt * 5))
+          done
+          echo "::error::Could not push the regenerated index.html after 3 attempts."
+          exit 1

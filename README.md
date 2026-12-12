@@ -25,14 +25,17 @@ written into [index.html](index.html) by [scripts/sync_head.py](scripts/sync_hea
 between the `RESUME-HEAD` markers. They are built from `resume.md`:
 
 - **Name** — the `# Name` heading
-- **Role** — the title of the most recent entry under `## Experience` (the first `###`)
-- **Location** — the location in the tagline (`Role · City, State`)
+- **Role** — the title of the most recent entry under `## Experience` (the first `###`;
+  `Work Experience` and `Professional Experience` also count, other "…Experience" sections don't)
+- **Location** — the location at the end of that entry's meta line (`Dates · City, State`),
+  with a leading `Remote,` dropped; falls back to the tagline's location
 
 The [Sync page head](.github/workflows/sync-head.yml) workflow runs the script on every
 push to `main` that touches `resume.md`, commits `index.html` if it changed, and requests
 a Pages rebuild. To preview locally, run `python scripts/sync_head.py` yourself
-(`--check` only reports). If the tagline's role differs from the latest job title, the
-script prints a warning so the hero and the page title don't drift apart.
+(`--check` only reports, exiting 2 when `index.html` is out of date). The hero tagline is
+still hand-written, so the script warns when its role or location differs from the latest
+job's, so the hero and the page title don't drift apart.
 
 ## Content conventions
 
