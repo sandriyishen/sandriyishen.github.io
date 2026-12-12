@@ -9,6 +9,7 @@
   - Intro bullets       -> highlight chips under the summary (one chip per bullet)
   - `## Section`        -> a resume section card (Experience, Education, ...)
   - `### Title — Org`   -> an entry; the part after the em dash is the organization
+    (the first entry under `## Experience` sets the page title and link previews)
   - First plain line after a ### -> dates/location meta line
   - `- bullets`         -> highlights
   - In sections without ### entries, bullets like `**Label:** a, b, c`
@@ -18,7 +19,7 @@
 
 # Svyatoslav Andriyishen
 
-Lead Data Scientist · New York, NY
+Lead Data Scientist · New York City Metropolitan Area
 
 [GitHub](https://github.com/sandriyishen) · [LinkedIn](https://www.linkedin.com/in/andriyishen/) · [Email](mailto:s.andriyishen@gmail.com) · [Blog](https://sandriyishen.wixsite.com/blindspot)
 

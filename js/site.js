@@ -226,13 +226,14 @@
       }).join('');
     }
 
+    // The page <title> and meta tags are written into index.html by
+    // scripts/sync_head.py (run automatically on push to main), so crawlers and
+    // link previews see them too; they are deliberately not set here.
     if (name) {
       var cleanName = plainText(name);
       document.querySelectorAll('[data-site-name]').forEach(function (el) {
         el.textContent = cleanName;
       });
-      var role = tagline ? plainText(tagline).split('·')[0].trim() : '';
-      document.title = cleanName + (role ? ' · ' + role : '');
     }
   }
 
