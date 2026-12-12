@@ -9,6 +9,7 @@
   - Intro bullets       -> highlight chips under the summary (one chip per bullet)
   - `## Section`        -> a resume section card (Experience, Education, ...)
   - `### Title — Org`   -> an entry; the part after the em dash is the organization
+    (the first entry under `## Experience` sets the page title and link previews)
   - First plain line after a ### -> dates/location meta line
   - `- bullets`         -> highlights
   - In sections without ### entries, bullets like `**Label:** a, b, c`

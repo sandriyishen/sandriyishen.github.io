@@ -1,0 +1,65 @@
+# Keeps the <title> and meta tags in index.html in step with resume.md.
+# Crawlers and link previews read the static HTML, so these must be written
+# into the file rather than set by js/site.js at runtime.
+name: Sync page head from resume
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - resume.md
+      - index.html
+      - scripts/**
+      - .github/workflows/sync-head.yml
+  pull_request:
+    paths:
+      - resume.md
+      - index.html
+      - scripts/**
+      - .github/workflows/sync-head.yml
+  workflow_dispatch:
+
+concurrency:
+  group: sync-head-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Unit tests
+        run: python3 -m unittest discover -s scripts -v
+      - name: Report whether index.html is in sync
+        if: github.event_name == 'pull_request'
+        # Informational only: the push job below fixes it on merge.
+        run: python3 scripts/sync_head.py --check || echo "::notice::index.html head will be regenerated when this merges into main."
+
+  sync:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # commit the regenerated index.html
+      pages: write      # request a Pages build (pushes made with GITHUB_TOKEN don't start one)
+    steps:
+      - uses: actions/checkout@v7
+      - name: Regenerate head
+        run: python3 scripts/sync_head.py
+      - name: Commit and rebuild Pages if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- index.html; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sync page head from resume.md" -- index.html
+          git push
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent
+          echo "Requested a GitHub Pages build."

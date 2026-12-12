@@ -17,6 +17,23 @@ Jekyll processing). All content lives in two markdown files at the repo root, wh
 **To update the site, just edit those two files and push.** New sections, entries,
 bullets, and project cards appear automatically — no HTML to touch.
 
+### Page title and link previews
+
+Search engines and link previews (LinkedIn, Slack, iMessage) read the static HTML and
+never run JavaScript, so the `<title>`, meta description, and Open Graph tags are
+written into [index.html](index.html) by [scripts/sync_head.py](scripts/sync_head.py),
+between the `RESUME-HEAD` markers. They are built from `resume.md`:
+
+- **Name** — the `# Name` heading
+- **Role** — the title of the most recent entry under `## Experience` (the first `###`)
+- **Location** — the location in the tagline (`Role · City, State`)
+
+The [Sync page head](.github/workflows/sync-head.yml) workflow runs the script on every
+push to `main` that touches `resume.md`, commits `index.html` if it changed, and requests
+a Pages rebuild. To preview locally, run `python scripts/sync_head.py` yourself
+(`--check` only reports). If the tagline's role differs from the latest job title, the
+script prints a warning so the hero and the page title don't drift apart.
+
 ## Content conventions
 
 ### resume.md
@@ -27,7 +44,8 @@ bullets, and project cards appear automatically — no HTML to touch.
 - Remaining intro paragraphs — hero summary
 - Intro bullets — highlight chips under the hero summary (one chip per bullet)
 - `## Section` — a resume section card (Experience, Education, anything)
-- `### Title — Organization` — an entry inside a section (em dash or `|` separates title from org)
+- `### Title — Organization` — an entry inside a section (em dash or `|` separates title from org);
+  the first entry under `## Experience` is your current role and sets the page title
 - The first plain line after a `###` — dates/location meta line
 - `- bullets` — highlight lists
 - In sections **without** `###` entries, bullets like `**Label:** a, b, c` render as
