@@ -19,7 +19,7 @@
 
 # Svyatoslav Andriyishen
 
-Lead Data Scientist · New York, NY
+Lead Data Scientist · New York City Metropolitan Area
 
 [GitHub](https://github.com/sandriyishen) · [LinkedIn](https://www.linkedin.com/in/andriyishen/) · [Email](mailto:s.andriyishen@gmail.com) · [Blog](https://sandriyishen.wixsite.com/blindspot)
 
